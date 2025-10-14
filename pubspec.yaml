@@ -1,0 +1,29 @@
+name: fresh_store_ui
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.5.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.2
+  expandable_text: ^2.3.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  assets:
+    - assets/icons/
+    - assets/icons/tabbar/bold/
+    - assets/icons/tabbar/light/
+    - assets/icons/light/
+    - assets/icons/bold/
+    - assets/icons/products/
+    - assets/icons/profile/
+    - assets/icons/detail/
+  uses-material-design: true
