@@ -1,15 +1,35 @@
 import 'package:flutter/material.dart';
 
-ThemeData appTheme() => ThemeData(
+ThemeData lightTheme() => ThemeData(
+      brightness: Brightness.light,
+      primaryColor: Colors.green,
       scaffoldBackgroundColor: Colors.white,
-      fontFamily: 'Urbanist',
-      appBarTheme: const AppBarTheme(
-        color: Colors.white,
-        elevation: 0,
-        iconTheme: IconThemeData(color: Colors.black),
+      textTheme: const TextTheme(
+        bodyMedium: TextStyle(color: Colors.black),
+        bodyLarge: TextStyle(color: Colors.black),
+        titleLarge: TextStyle(color: Colors.black),
       ),
-      inputDecorationTheme: inputDecorationTheme(),
-      visualDensity: VisualDensity.adaptivePlatformDensity,
+      iconTheme: const IconThemeData(color: Colors.black),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: Colors.white,
+        foregroundColor: Colors.black,
+      ),
+    );
+
+ThemeData darkTheme() => ThemeData(
+      brightness: Brightness.dark,
+      primaryColor: Colors.teal,
+      scaffoldBackgroundColor: Colors.black,
+      textTheme: const TextTheme(
+        bodyMedium: TextStyle(color: Colors.white),
+        bodyLarge: TextStyle(color: Colors.white),
+        titleLarge: TextStyle(color: Colors.white),
+      ),
+      iconTheme: const IconThemeData(color: Colors.white),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: Colors.black,
+        foregroundColor: Colors.white,
+      ),
     );
 
 InputDecorationTheme inputDecorationTheme() {

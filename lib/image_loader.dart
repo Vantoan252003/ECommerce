@@ -1,9 +1,32 @@
 import 'package:flutter/material.dart';
 
 class ImageLoader {
-  static const String rootPaht = 'assets/icons';
+  static const String rootPath = 'assets/icons';
 
-  static Image imageAsset(String icon) => Image.asset(rootPaht + icon);
+  /// Load ảnh từ assets
+  /// Ví dụ: ImageLoader.imageAsset('tabbar/light/Home@2x.png', fit: BoxFit.contain)
+  static Image imageAsset(
+    String icon, {
+    BoxFit fit = BoxFit.contain, // 👈 thêm giá trị mặc định
+    double? width,
+    double? height,
+    Color? color,
+  }) {
+    final normalized = icon.startsWith('/') ? icon.substring(1) : icon;
+    return Image.asset(
+      '$rootPath/$normalized',
+      fit: fit,         // ✅ truyền fit vào đây
+      width: width,     // ✅ hỗ trợ thêm width
+      height: height,   // ✅ hỗ trợ thêm height
+      color: color,     // ✅ hỗ trợ thêm tô màu nếu muốn
+    );
+  }
 
-  static Image imageNet(String url) => Image.network(url);
+  /// Load ảnh từ Internet
+  static Image imageNet(String url, {BoxFit fit = BoxFit.cover}) {
+    return Image.network(
+      url,
+      fit: fit,
+    );
+  }
 }

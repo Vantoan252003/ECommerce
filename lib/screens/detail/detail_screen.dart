@@ -80,7 +80,8 @@ class _ShopDetailScreenState extends State<ShopDetailScreen> {
           ),
           IconButton(
             onPressed: () => setState(() => _iscollected = !_iscollected),
-            icon: Image.asset('assets/icons/${_iscollected ? 'bold' : 'light'}/heart@2x.png'),
+            icon: Image.asset(
+                'assets/icons/${_iscollected ? 'bold' : 'light'}/heart@2x.png'),
             iconSize: 28,
           ),
         ],
@@ -117,13 +118,15 @@ class _ShopDetailScreenState extends State<ShopDetailScreen> {
 
   List<Widget> _buildDescription() {
     return [
-      const Text('Description', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+      const Text('Description',
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
       const SizedBox(height: 8),
       const ExpandableText(
         'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et Lorem ipsum dolor sit ametLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et Lorem ipsum dolor sit ametLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et Lorem ipsum dolor sit ametLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et Lorem ipsum dolor sit ametLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et Lorem ipsum dolor sit ametLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et Lorem ipsum dolor sit ametLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et Lorem ipsum dolor sit ametLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et Lorem ipsum dolor sit ametLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et Lorem ipsum dolor sit ametLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et Lorem ipsum dolor sit ametLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et Lorem ipsum dolor sit ametLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et Lorem ipsum dolor sit ametLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et Lorem ipsum dolor sit ametLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et Lorem ipsum dolor sit ametLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et Lorem ipsum dolor sit amet',
         expandText: 'view more',
         collapseText: 'view less',
-        linkStyle: TextStyle(color: Color(0xFF424242), fontWeight: FontWeight.bold),
+        linkStyle:
+            TextStyle(color: Color(0xFF424242), fontWeight: FontWeight.bold),
       ),
     ];
   }
@@ -131,7 +134,8 @@ class _ShopDetailScreenState extends State<ShopDetailScreen> {
   Widget _buildQuantity() {
     return Row(
       children: [
-        const Text('Quantity', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+        const Text('Quantity',
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
         const SizedBox(width: 20),
         Container(
           decoration: const BoxDecoration(
@@ -144,7 +148,8 @@ class _ShopDetailScreenState extends State<ShopDetailScreen> {
             child: Row(
               children: [
                 InkWell(
-                  child: Image.asset('assets/icons/detail/minus@2x.png', scale: 2),
+                  child:
+                      Image.asset('assets/icons/detail/minus@2x.png', scale: 2),
                   onTap: () {
                     if (_quantity <= 0) return;
                     setState(() => _quantity -= 1);
@@ -158,7 +163,8 @@ class _ShopDetailScreenState extends State<ShopDetailScreen> {
                     )),
                 const SizedBox(width: 20),
                 InkWell(
-                  child: Image.asset('assets/icons/detail/plus@2x.png', scale: 2),
+                  child:
+                      Image.asset('assets/icons/detail/plus@2x.png', scale: 2),
                   onTap: () => setState(() => _quantity += 1),
                 ),
               ],
@@ -226,9 +232,13 @@ class _ShopDetailScreenState extends State<ShopDetailScreen> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: const [
-                    Text('Total price', style: TextStyle(color: Color(0xFF757575), fontSize: 12)),
+                    Text('Total price',
+                        style:
+                            TextStyle(color: Color(0xFF757575), fontSize: 12)),
                     SizedBox(height: 6),
-                    Text('\$280.00', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 24)),
+                    Text('\$280.00',
+                        style: TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 24)),
                   ],
                 ),
                 buildAddCard()

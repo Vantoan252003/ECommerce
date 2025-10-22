@@ -17,18 +17,18 @@ class _MostPupularCategoryState extends State<MostPupularCategory> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        _buildBody(),
+        _buildBody(context), // 💡 truyền context để truy cập theme
       ],
     );
   }
 
-  Widget _buildBody() {
+  Widget _buildBody(BuildContext context) {
     return SizedBox(
       height: 38,
       child: ListView.separated(
         itemCount: datas.length,
         scrollDirection: Axis.horizontal,
-        itemBuilder: _buildItem,
+        itemBuilder: (context, index) => _buildItem(context, index),
         separatorBuilder: (BuildContext context, int index) {
           return const SizedBox(width: 12);
         },
@@ -40,11 +40,23 @@ class _MostPupularCategoryState extends State<MostPupularCategory> {
     final data = datas[index];
     final isActive = _selectIndex == index;
     const radius = BorderRadius.all(Radius.circular(19));
+
+    // 💡 Lấy màu từ theme
+    final theme = Theme.of(context);
+    final activeColor = theme.colorScheme.primary; // màu chính (nút chọn)
+    final inactiveBorder = theme.dividerColor; // màu viền
+    final inactiveBackground = theme.cardColor; // màu nền ô chưa chọn
+    final textColorActive = theme.colorScheme.onPrimary; // màu chữ khi chọn
+    final textColorInactive = theme.textTheme.bodyMedium?.color; // chữ thường
+
     return Container(
       decoration: BoxDecoration(
         borderRadius: radius,
-        border: Border.all(color: const Color(0xFF101010), width: 2),
-        color: isActive ? const Color(0xFF101010) : const Color(0xFFFFFFFF),
+        border: Border.all(
+          color: isActive ? activeColor : inactiveBorder,
+          width: 2,
+        ),
+        color: isActive ? activeColor : inactiveBackground,
       ),
       alignment: Alignment.center,
       child: InkWell(
@@ -55,7 +67,7 @@ class _MostPupularCategoryState extends State<MostPupularCategory> {
           child: Text(
             data.category,
             style: TextStyle(
-              color: isActive ? const Color(0xFFFFFFFF) : const Color(0xFF101010),
+              color: isActive ? textColorActive : textColorInactive,
               fontSize: 16,
               fontWeight: FontWeight.bold,
             ),
@@ -65,13 +77,17 @@ class _MostPupularCategoryState extends State<MostPupularCategory> {
     );
   }
 
-  // user interact the item of special offers.
+  // Người dùng chọn category
   void _onTapItem(int index) {
     setState(() {
       _selectIndex = index;
     });
   }
 }
+
+// ============================
+// Title section
+// ============================
 
 class MostPopularTitle extends StatelessWidget {
   const MostPopularTitle({
@@ -83,19 +99,30 @@ class MostPopularTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textColor = Theme.of(context).textTheme.bodyMedium?.color;
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        const Text('Most Popular', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20, color: Color(0xFF212121))),
+        // 💡 Dòng tiêu đề chính, màu theo theme
+        Text(
+          'Sản phẩm được yêu thích',
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            fontSize: 20,
+            color: textColor,
+          ),
+        ),
+        // 💡 Nút “Xem tất cả”, dùng cùng màu chữ theo theme
         TextButton(
           onPressed: () => onTapseeAll(),
-          child: const Text(
-            'See All',
+          child: Text(
+            'Xem tất cả',
             style: TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: 16,
-              color: Color(0xFF212121),
+              color: textColor,
             ),
           ),
         ),

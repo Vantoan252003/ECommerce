@@ -1,53 +1,25 @@
 import 'package:flutter/material.dart';
-import 'package:fresh_store_ui/constants.dart';
-import 'package:fresh_store_ui/screens/profile/profile_screen.dart';
+import 'package:get/get.dart';
+import 'package:fresh_store_ui/theme_controller.dart';
 
 class HomeAppBar extends StatelessWidget {
   const HomeAppBar({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
-      child: Row(
-        children: [
-          InkWell(
-            borderRadius: const BorderRadius.all(Radius.circular(24)),
-            onTap: () => Navigator.pushNamed(context, ProfileScreen.route()),
-            child: const CircleAvatar(
-              backgroundImage: AssetImage('$kIconPath/me.png'),
-              radius: 24,
-            ),
+    final ThemeController themeController = Get.find();
+
+    return const Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          "Books Shop",
+          style: TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.bold,
           ),
-          const Expanded(
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    'Chào mừng',
-                    style: TextStyle(
-                      color: Color(0xFF757575),
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  SizedBox(height: 6),
-                  Text(
-                    'Mansuriosdev',
-                    style: TextStyle(
-                      color: Color(0xFF212121),
-                      fontWeight: FontWeight.bold,
-                    ),
-                    textAlign: TextAlign.start,
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

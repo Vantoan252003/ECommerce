@@ -47,9 +47,9 @@ class ProductCard extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 5),
           _buildSoldPoint(4.5, 6937),
-          const SizedBox(height: 10),
+          const SizedBox(height: 5),
           Text(
             '\$${data.price.toStringAsFixed(2)}',
             style: const TextStyle(
